@@ -1,0 +1,269 @@
+/* Colours come from data-tone in style.module.css: --field, --fg, --hot, --on-hot. */
+.drawing {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  font: 500 13px var(--sans), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.drawing text {
+  fill: var(--fg);
+  text-anchor: middle;
+  transition: fill 0.3s 0.35s;
+}
+
+.edge {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1;
+}
+
+.token {
+  fill: var(--hot);
+  transition: transform 0.6s cubic-bezier(0.6, 0, 0.3, 1);
+}
+
+.node rect,
+.door rect {
+  fill: var(--field);
+  stroke: var(--fg);
+  stroke-width: 1;
+  transition: fill 0.3s 0.35s, stroke 0.3s 0.35s;
+}
+
+.node[data-lit] rect,
+.door[data-lit] rect {
+  fill: var(--hot);
+  stroke: var(--hot);
+}
+
+.node[data-lit] text,
+.door[data-lit] text {
+  fill: var(--on-hot);
+}
+
+/* The approval step is a pair of doors */
+.door > g {
+  transition: transform 0.55s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.door[data-mode="open"] > g:first-child {
+  transform: translateX(-52px);
+}
+
+.door[data-mode="open"] > g:nth-child(2) {
+  transform: translateX(52px);
+}
+
+.cross {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.door[data-mode="shut"] .cross {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s;
+}
+
+/* Voice. The wave fills the space until the interview ends and leaves its records. */
+.wave {
+  transform-origin: 200px 120px;
+  transition: transform 0.5s var(--ease);
+}
+
+.voice[data-mode="live"] .wave {
+  transform: translateY(54px) scaleY(1.7);
+}
+
+.wave rect {
+  fill: var(--hot);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 0.5s;
+}
+
+.voice[data-mode="live"] .wave rect {
+  animation: speak 1.5s ease-in-out infinite alternate;
+}
+
+.voice[data-mode="ended"] .wave rect {
+  transform: scaleY(0.05);
+}
+
+/* On a cover it speaks three times once it is on screen, then again on hover */
+.drawing[aria-hidden] .wave rect {
+  animation-iteration-count: 3 !important;
+}
+
+a:hover .drawing[aria-hidden] .wave rect {
+  animation-iteration-count: infinite !important;
+}
+
+[data-ink]:not([data-seen]) .wave rect {
+  animation-play-state: paused !important;
+}
+
+@keyframes speak {
+  0% {
+    transform: scaleY(0.18);
+  }
+  35% {
+    transform: scaleY(0.9);
+  }
+  60% {
+    transform: scaleY(0.4);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
+
+.record {
+  opacity: 0;
+  transform: translateY(-56px);
+}
+
+.voice[data-mode="ended"] .record {
+  opacity: 1;
+  transform: none;
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s;
+}
+
+.record rect {
+  fill: var(--hot);
+}
+
+.record path {
+  fill: none;
+  stroke: var(--on-hot);
+  stroke-width: 2.5;
+}
+
+/* k-means */
+.groups circle {
+  fill: var(--field);
+  stroke: var(--fg);
+  stroke-width: 1.4;
+  transition: fill 0.3s, stroke 0.3s;
+}
+
+.groups circle[data-group="0"] {
+  fill: var(--hot);
+  stroke: var(--hot);
+}
+
+.groups circle[data-group="1"] {
+  fill: var(--fg);
+}
+
+.groups line {
+  stroke: var(--fg);
+  stroke-width: 0.6;
+  opacity: 0.45;
+  animation: join 0.4s both;
+}
+
+@keyframes join {
+  from {
+    opacity: 0;
+  }
+}
+
+.center {
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 3;
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.3s;
+}
+
+.groups[data-on] .center {
+  opacity: 1;
+}
+
+/* The playable version on a project page */
+.system {
+  --focus: var(--fg);
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 40px clamp(32px, 6vw, 96px);
+  padding: clamp(36px, 5vw, 76px) var(--pad);
+  background: var(--field);
+  color: var(--fg);
+}
+
+.system .drawing {
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.panel h2 {
+  max-width: 11ch;
+  font: 500 clamp(36px, 4.2vw, 64px) / 1 var(--sans), system-ui, sans-serif;
+  letter-spacing: -0.05em;
+}
+
+.say {
+  min-height: 4.05em;
+  max-width: 26ch;
+  margin-top: 22px;
+  font-size: clamp(21px, 1.75vw, 26px);
+  line-height: 1.35;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.choices button {
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid var(--fg);
+  font: 600 17px var(--sans), system-ui, sans-serif;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+}
+
+.choices button:first-child,
+.choices button:hover {
+  background: var(--fg);
+  color: var(--field);
+}
+
+.choices button:first-child:hover {
+  background: var(--field);
+  color: var(--fg);
+}
+
+.choices button:active {
+  transform: translateY(2px);
+}
+
+.note {
+  margin-top: 26px;
+  font-size: 16px;
+}
+
+@media (max-width: 860px) {
+  .system {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 36px 44px;
+  }
+
+  .panel h2 {
+    max-width: none;
+  }
+
+  .say {
+    min-height: 2.7em;
+    max-width: none;
+    margin-top: 12px;
+  }
+}
