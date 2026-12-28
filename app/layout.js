@@ -45,17 +45,6 @@ export default function RootLayout({ children }) {
             <p>
               {profile.name}, {profile.location}
             </p>
-            <p>
-              Design inspired by{" "}
-              <a
-                href="https://www.figma.com/community/file/1489317761448009806/morphic-free-portfolio-template"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Morphic - Free Portfolio Template
-              </a>{" "}
-              by Clonify Library
-            </p>
           </footer>
           <Chat theme={s.chat} />
           <Ink />
