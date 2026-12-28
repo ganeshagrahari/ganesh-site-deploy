@@ -143,46 +143,80 @@ a:hover .drawing[aria-hidden] .wave rect {
   stroke-width: 2.5;
 }
 
-/* k-means */
-.groups circle {
+/* Resume. The hidden line is solid when the AI can read it, and struck out once it is removed. */
+.sheet {
   fill: var(--field);
   stroke: var(--fg);
-  stroke-width: 1.4;
-  transition: fill 0.3s, stroke 0.3s;
 }
 
-.groups circle[data-group="0"] {
+.name,
+.lines {
+  stroke: var(--fg);
+  stroke-width: 2.5;
+}
+
+.name {
+  stroke-width: 12;
+}
+
+.hidden {
+  transition: opacity 0.3s;
+}
+
+.hidden rect {
   fill: var(--hot);
   stroke: var(--hot);
+  transition: fill 0.3s;
 }
 
-.groups circle[data-group="1"] {
-  fill: var(--fg);
+.hidden text {
+  fill: var(--on-hot);
 }
 
-.groups line {
-  stroke: var(--fg);
-  stroke-width: 0.6;
-  opacity: 0.45;
-  animation: join 0.4s both;
-}
-
-@keyframes join {
-  from {
-    opacity: 0;
-  }
-}
-
-.center {
+.hidden path,
+.leak {
   fill: none;
-  stroke: var(--fg);
-  stroke-width: 3;
-  opacity: 0;
-  transition: transform 0.5s cubic-bezier(0.6, 0, 0.3, 1), opacity 0.3s;
+  stroke: var(--hot);
+  stroke-width: 2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.5s;
 }
 
-.groups[data-on] .center {
-  opacity: 1;
+.resume[data-mode="seen"] .hidden,
+.resume[data-mode="seen"] .tricked {
+  opacity: 0;
+}
+
+.resume[data-mode="off"] .leak,
+.resume[data-mode="on"] .hidden path {
+  stroke-dashoffset: 0;
+}
+
+.resume[data-mode="on"] .hidden rect {
+  fill: var(--field);
+  stroke-dasharray: 4 3;
+}
+
+.resume[data-mode="on"] .hidden text {
+  fill: var(--hot);
+}
+
+.tricked {
+  transition: opacity 0.3s;
+}
+
+.drawing .tricked .score {
+  fill: var(--hot);
+}
+
+.score {
+  font-size: 96px;
+  letter-spacing: -0.06em;
+}
+
+.rank {
+  font-size: 22px;
 }
 
 /* The playable version on a project page */

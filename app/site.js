@@ -3,7 +3,7 @@ import { certifications, experience, moreProjects, projects, skills } from "@/co
 
 export const projectHref = (id) => `/work/${id}`;
 
-export const tones = { "agent-service": "ink", orgbrain: "grey", interviews: "red", miit: "white" };
+export const tones = { "agent-service": "ink", orgbrain: "grey", interviews: "red", resumeguard: "white" };
 
 // Phrases the red pen underlines wherever they appear. Each must match the copy exactly.
 export const keyPoints = [
@@ -29,8 +29,10 @@ export const keyPoints = [
   "from 11\u00a0s to 7.7\u00a0s",
   "10,000 live AI sessions",
   "Recordings, transcripts and feedback reports",
-  "Rewrote the Node.js backend in FastAPI",
-  "Closed security gaps",
+  "compares the text inside the file with what a person sees",
+  "84 of 90 attacks",
+  "5 models scored 400 made-up resumes",
+  "fell from 51% to 8%",
 ];
 
 // What AI engineer job posts ask for most, limited to what the resume backs up. Shown first and large.
@@ -54,9 +56,9 @@ const alias = {
   "AI agents": /multi-agent|\bagents?\b/i,
   "CI/CD": /CI\/CD|github actions/i,
   "Full stack": /full stack|\breact\b|next\.js/i,
-  React: /\breact\b(?! native)/i,
-  "LLM evaluation": /eval set|evaluated on/i,
-  "LLM guardrails": /guardrail/i,
+  React: /\breact\b(?! native)|next\.js website/i,
+  "LLM evaluation": /eval set|evaluated on|benchmark/i,
+  "LLM guardrails": /guardrail|hidden-text/i,
   "Realtime voice AI": /realtime api/i,
   "Corrective RAG": /corrective/i,
   "Hybrid search": /hybrid/i,
@@ -65,6 +67,10 @@ const alias = {
   "Azure Functions": /azure functions?\b/i,
   "Azure Key Vault": /key vault/i,
   "Azure Event Grid": /event grid/i,
+  "AWS Bedrock": /bedrock/i,
+  "AWS Lambda": /\blambda\b/i,
+  "Amazon SageMaker": /sagemaker/i,
+  pytest: /pytest|runs the tests/i,
   "Deep learning": /\bcnn\b/i,
 };
 
@@ -72,7 +78,7 @@ const work = [
   ...projects.map((p) => ({
     title: p.title,
     href: projectHref(p.id),
-    lines: [...p.built, p.result ?? ""],
+    lines: [...p.built, p.result],
     text: [p.subtitle, ...p.stack].join(" "),
   })),
   ...moreProjects.map((p) => ({ title: p.title, href: p.href, lines: [], text: [p.text, ...p.stack].join(" ") })),

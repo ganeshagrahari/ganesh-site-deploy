@@ -1268,6 +1268,7 @@ html[data-motion] .certs li:not([data-seen]) .stamp {
 .story > header {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto auto 1fr;
   gap: 0 28px;
   padding: 28px var(--pad) clamp(44px, 5vw, 72px);
 }
@@ -1325,8 +1326,69 @@ html[data-motion] .certs li:not([data-seen]) .stamp {
 
 .story dd {
   margin-left: 0.42em;
+  white-space: nowrap;
   font: 500 clamp(38px, 3.8vw, 58px) / 1 var(--sans), system-ui, sans-serif;
   letter-spacing: -0.05em;
+}
+
+/* A project with a live link: the button sits under the text, and the numbers stack beside both */
+.live {
+  grid-column: 4 / 9;
+  justify-self: start;
+  margin-top: 28px;
+}
+
+.story .live + dl {
+  flex-flow: column;
+  grid-row: 3 / span 2;
+  justify-content: flex-start;
+  justify-self: end;
+  text-wrap: balance;
+}
+
+.story .live + dl > div {
+  max-width: 15em;
+}
+
+.flow {
+  display: flex;
+  gap: 44px;
+  padding: 0 var(--pad) clamp(44px, 5vw, 72px);
+  font: 500 clamp(18px, 1.5vw, 21px) / 1.25 var(--sans), system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.flow li {
+  position: relative;
+  display: grid;
+  flex: 1;
+  place-content: center;
+  min-height: 84px;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.flow li + li::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 1px);
+  width: 44px;
+  border-top: 1px solid var(--line);
+}
+
+.flow li + li::after {
+  content: "";
+  position: absolute;
+  top: calc(50% - 4px);
+  right: calc(100% + 3px);
+  width: 8px;
+  height: 8px;
+  border: solid var(--line);
+  border-width: 1px 1px 0 0;
+  transform: rotate(45deg);
 }
 
 .detail {
@@ -1599,6 +1661,16 @@ html[data-motion] .certs li:not([data-seen]) .stamp {
     justify-content: flex-start;
     margin-top: 36px;
   }
+
+  .live {
+    grid-column: 5 / -1;
+  }
+
+  .story .live + dl {
+    flex-flow: wrap;
+    grid-row: auto;
+    justify-self: start;
+  }
 }
 
 @media (max-width: 700px) {
@@ -1793,6 +1865,32 @@ html[data-motion] .certs li:not([data-seen]) .stamp {
 
   .story header dl {
     gap: 22px 40px;
+  }
+
+  .story .live + dl {
+    margin-top: 40px;
+  }
+
+  .flow {
+    flex-direction: column;
+    gap: 34px;
+  }
+
+  .flow li {
+    min-height: 56px;
+  }
+
+  .flow li + li::before {
+    inset: auto auto calc(100% + 1px) 50%;
+    width: 0;
+    height: 34px;
+    border: 0;
+    border-left: 1px solid var(--line);
+  }
+
+  .flow li + li::after {
+    inset: auto auto calc(100% + 3px) calc(50% - 4px);
+    transform: rotate(135deg);
   }
 
   .detail h2 {
