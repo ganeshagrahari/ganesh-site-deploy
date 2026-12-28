@@ -11,13 +11,15 @@ export const generateStaticParams = () => projects.map(({ id }) => ({ id }));
 const find = (id) => projects.find((project) => project.id === id);
 
 export function generateMetadata({ params }) {
-  const { title, subtitle, problem } = find(params.id);
-  return { title: `${title}, ${subtitle}`, description: problem };
+  const project = find(params.id);
+  const title = `${project.title}, ${project.subtitle}`;
+  const description = project.description ?? project.problem;
+  return { title, description, openGraph: { title, description, type: "website" } };
 }
 
 export default function ProjectPage({ params }) {
   const project = find(params.id);
-  const { id, title, subtitle, context, problem, built, result, stack, metrics } = project;
+  const { id, title, subtitle, context, date, live, problem, flow, built, result, limits, stack, metrics } = project;
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
 
   return (
@@ -31,21 +33,34 @@ export default function ProjectPage({ params }) {
           {subtitle}
           <br />
           {context}
+          {date && `, ${date}`}
         </p>
         <p className={s.dek}>{problem}</p>
-        {metrics.length > 0 && (
-          <dl>
-            {metrics.map(({ value, label }) => (
-              <div key={label}>
-                <dt>{label}</dt>
-                <dd>
-                  <Ring data-ink>{value}</Ring>
-                </dd>
-              </div>
-            ))}
-          </dl>
+        {live && (
+          <a className={`${s.primary} ${s.live}`} href={live} target="_blank" rel="noopener">
+            Try it live
+            <span className={s.srOnly}> (opens in a new tab)</span>
+          </a>
         )}
+        <dl>
+          {metrics.map(({ value, label }) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>
+                <Ring data-ink>{value}</Ring>
+              </dd>
+            </div>
+          ))}
+        </dl>
       </header>
+
+      {flow && (
+        <ol className={s.flow} aria-label="How it works">
+          {flow.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+      )}
 
       <div data-tone={tones[id]}>
         <System id={id} />
@@ -60,12 +75,14 @@ export default function ProjectPage({ params }) {
             </li>
           ))}
         </ul>
-        {result && (
+        <h2>Result</h2>
+        <p className={s.result}>
+          <Marked>{result}</Marked>
+        </p>
+        {limits && (
           <>
-            <h2>Result</h2>
-            <p className={s.result}>
-              <Marked>{result}</Marked>
-            </p>
+            <h2>Limits</h2>
+            <p>{limits}</p>
           </>
         )}
         <h2>Stack</h2>

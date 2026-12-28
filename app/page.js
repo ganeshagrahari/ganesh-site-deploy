@@ -119,13 +119,7 @@ export default function CoverStory() {
                 </p>
                 <System id={id} preview />
                 <p className={s.stat}>
-                  {metric ? (
-                    <>
-                      <b>{metric.value}</b> {metric.label}
-                    </>
-                  ) : (
-                    <b>In development</b>
-                  )}
+                  <b>{metric.value}</b> {metric.cardLabel ?? metric.label}
                 </p>
                 <span className={s.open}>
                   Open project <ArrowUpRight size={22} aria-hidden="true" />
